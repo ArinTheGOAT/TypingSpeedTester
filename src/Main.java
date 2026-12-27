@@ -1,0 +1,14 @@
+public class Main {
+    public static void main(String[] args) {
+        String[] sentences = {
+                "The quick brown fox jumps over the lazy dog.",
+                "Practice makes progress, not perfection.",
+                "A journey of a thousand miles begins with a single step.",
+                "Programming is the art of telling a computer what to do.",
+                "Every morning the sun rises over the quiet little town.",
+                "She sells seashells by the seashore on sunny afternoons.",
+                "Java is a popular language used to build all kinds of software.",
+                "Reading books is a great way to learn new words and ideas."
+        };
+    }
+}
