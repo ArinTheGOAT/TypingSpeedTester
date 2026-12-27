@@ -29,5 +29,16 @@ public class Main {
 
         double seconds = (endTime - startTime) / 1_000_000_000.0;
         double minutes = seconds / 60;
+
+        int shorter = Math.min(sentence.length(), typed.length());
+        int longer = Math.max(sentence.length(), typed.length());
+        int correct = 0;
+        for (int i = 0; i < shorter; i++) {
+            if (sentence.charAt(i) == typed.charAt(i)) {
+                correct++;
+            }
+        }
+        double accuracy = (double) correct / longer * 100;
+        double wpm = (typed.length() / 5.0) / minutes;
     }
 }
