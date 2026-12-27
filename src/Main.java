@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class Main {
     public static void main(String[] args) {
         String[] sentences = {
@@ -10,5 +12,10 @@ public class Main {
                 "Java is a popular language used to build all kinds of software.",
                 "Reading books is a great way to learn new words and ideas."
         };
+
+        Random random = new Random();
+        int index = random.nextInt(sentences.length);
+        String sentence = sentences[index];
+        System.out.println(sentence);
     }
 }
