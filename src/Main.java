@@ -24,5 +24,10 @@ public class Main {
 
         System.out.println(sentence);
         long startTime = System.nanoTime();
+        String typed = scanner.nextLine();
+        long endTime = System.nanoTime();
+
+        double seconds = (endTime - startTime) / 1_000_000_000.0;
+        double minutes = seconds / 60;
     }
 }
