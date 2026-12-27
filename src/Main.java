@@ -1,4 +1,5 @@
 import java.util.Random;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -16,6 +17,11 @@ public class Main {
         Random random = new Random();
         int index = random.nextInt(sentences.length);
         String sentence = sentences[index];
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Press Enter to start");
+        scanner.nextLine();
+
         System.out.println(sentence);
     }
 }
