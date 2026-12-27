@@ -23,5 +23,6 @@ public class Main {
         scanner.nextLine();
 
         System.out.println(sentence);
+        long startTime = System.nanoTime();
     }
 }
