@@ -19,6 +19,7 @@ public class Main {
         String sentence = sentences[index];
 
         Scanner scanner = new Scanner(System.in);
+        do {
         System.out.println("Press Enter to start");
         scanner.nextLine();
 
@@ -44,5 +45,9 @@ public class Main {
         System.out.printf("Time: %.1f seconds%n", seconds);
         System.out.printf("Accuracy: %.1f%%%n", accuracy);
         System.out.printf("Speed: %.1f WPM%n", wpm);
+
+        System.out.print("Play again? (yes/no): ");
+        sentence = sentences[random.nextInt(sentences.length)];
+        } while (scanner.nextLine().equalsIgnoreCase("yes"));
     }
 }
