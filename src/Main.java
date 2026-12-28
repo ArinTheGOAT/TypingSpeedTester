@@ -40,6 +40,17 @@ public class Main {
             }
         }
         double accuracy = (double) correct / longer * 100;
+
+        String[] sentenceWords = sentence.split(" ");
+        String[] typedWords = typed.trim().split(" +");
+        int correctWords = 0;
+        for (int i = 0; i < Math.min(sentenceWords.length, typedWords.length); i++) {
+            if (sentenceWords[i].equals(typedWords[i])) {
+                correctWords++;
+            }
+        }
+        accuracy = (double) correctWords / Math.max(sentenceWords.length, typedWords.length) * 100;
+
         double wpm = (typed.length() / 5.0) / minutes;
 
         System.out.printf("Time: %.1f seconds%n", seconds);
