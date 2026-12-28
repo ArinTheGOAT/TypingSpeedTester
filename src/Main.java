@@ -40,5 +40,9 @@ public class Main {
         }
         double accuracy = (double) correct / longer * 100;
         double wpm = (typed.length() / 5.0) / minutes;
+
+        System.out.printf("Time: %.1f seconds%n", seconds);
+        System.out.printf("Accuracy: %.1f%%%n", accuracy);
+        System.out.printf("Speed: %.1f WPM%n", wpm);
     }
 }
