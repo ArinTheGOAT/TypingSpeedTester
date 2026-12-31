@@ -31,25 +31,24 @@ public class Main {
         double seconds = (endTime - startTime) / 1_000_000_000.0;
         double minutes = seconds / 60;
 
-        int shorter = Math.min(sentence.length(), typed.length());
+        int[][] mistakes = new int[sentence.length() + 1][typed.length() + 1];
+        for (int i = 0; i <= sentence.length(); i++) {
+            for (int j = 0; j <= typed.length(); j++) {
+                if (i == 0) {
+                    mistakes[i][j] = j;
+                } else if (j == 0) {
+                    mistakes[i][j] = i;
+                } else if (sentence.charAt(i - 1) == typed.charAt(j - 1)) {
+                    mistakes[i][j] = mistakes[i - 1][j - 1];
+                } else {
+                    int missedOrExtra = Math.min(mistakes[i - 1][j], mistakes[i][j - 1]);
+                    mistakes[i][j] = 1 + Math.min(mistakes[i - 1][j - 1], missedOrExtra);
+                }
+            }
+        }
         int longer = Math.max(sentence.length(), typed.length());
-        int correct = 0;
-        for (int i = 0; i < shorter; i++) {
-            if (sentence.charAt(i) == typed.charAt(i)) {
-                correct++;
-            }
-        }
-        double accuracy = (double) correct / longer * 100;
-
-        String[] sentenceWords = sentence.split(" ");
-        String[] typedWords = typed.trim().split(" +");
-        int correctWords = 0;
-        for (int i = 0; i < Math.min(sentenceWords.length, typedWords.length); i++) {
-            if (sentenceWords[i].equals(typedWords[i])) {
-                correctWords++;
-            }
-        }
-        accuracy = (double) correctWords / Math.max(sentenceWords.length, typedWords.length) * 100;
+        int wrong = mistakes[sentence.length()][typed.length()];
+        double accuracy = (double) (longer - wrong) / longer * 100;
 
         double wpm = (typed.length() / 5.0) / minutes;
 
