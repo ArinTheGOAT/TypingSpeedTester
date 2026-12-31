@@ -50,7 +50,11 @@ public class Main {
         int wrong = mistakes[sentence.length()][typed.length()];
         double accuracy = (double) (longer - wrong) / longer * 100;
 
-        double wpm = (typed.length() / 5.0) / minutes;
+        // only correct letters count, and mostly wrong typing gets 0
+        double wpm = ((longer - wrong) / 5.0) / minutes;
+        if (accuracy < 50) {
+            wpm = 0;
+        }
 
         System.out.printf("Time: %.1f seconds%n", seconds);
         System.out.printf("Accuracy: %.1f%%%n", accuracy);
